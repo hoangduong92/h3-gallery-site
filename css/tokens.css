@@ -1,0 +1,211 @@
+/* H3 Gallery tokens — nguồn duy nhất cho màu, font, cỡ chữ, khoảng cách, bán kính, bóng và chuyển động. Hướng: phòng chiếu lưu trữ (docs/ui-design.md). Font OFL: xem web/fonts/OFL-*.txt. */
+@font-face {
+  font-family: "Be Vietnam Pro";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/be-vietnam-pro-vietnamese-400.woff2") format("woff2");
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: "Be Vietnam Pro";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/be-vietnam-pro-latin-ext-400.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Be Vietnam Pro";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/be-vietnam-pro-latin-400.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Be Vietnam Pro";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/be-vietnam-pro-vietnamese-500.woff2") format("woff2");
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: "Be Vietnam Pro";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/be-vietnam-pro-latin-ext-500.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Be Vietnam Pro";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/be-vietnam-pro-latin-500.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Be Vietnam Pro";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/be-vietnam-pro-vietnamese-600.woff2") format("woff2");
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: "Be Vietnam Pro";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/be-vietnam-pro-latin-ext-600.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Be Vietnam Pro";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/be-vietnam-pro-latin-600.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Be Vietnam Pro";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/be-vietnam-pro-vietnamese-700.woff2") format("woff2");
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: "Be Vietnam Pro";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/be-vietnam-pro-latin-ext-700.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Be Vietnam Pro";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/be-vietnam-pro-latin-700.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Newsreader";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/newsreader-vietnamese-400-700.woff2") format("woff2");
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: "Newsreader";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/newsreader-latin-ext-400-700.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Newsreader";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/newsreader-latin-400-700.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  color-scheme: light;
+  --h3g-font-display: "Newsreader", "Be Vietnam Pro", Georgia, serif;
+  --h3g-font-body: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --h3g-color-bg: #f4f0e7;
+  --h3g-color-surface: #fbf9f4;
+  --h3g-color-surface-raised: #ffffff;
+  --h3g-color-surface-sunken: #e8e2d4;
+  --h3g-color-ink: #1c1b18;
+  --h3g-color-ink-muted: #5c584f;
+  --h3g-color-line: #d3ccbd;
+  --h3g-color-line-strong: #a89f8c;
+  --h3g-color-accent: #b23a0e;
+  --h3g-color-accent-hover: #922e08;
+  --h3g-color-accent-ink: #fff8f1;
+  --h3g-color-ok: #17603a;
+  --h3g-color-ok-surface: #dff0e4;
+  --h3g-color-warn: #7a4507;
+  --h3g-color-warn-surface: #f6e7cf;
+  --h3g-color-focus: #0b6e8a;
+  --h3g-color-scrim: rgba(24, 20, 12, 0.55);
+  --h3g-color-media-bg: #12110f;
+  --h3g-color-on-media: #f6f2ea;
+
+  --h3g-space-1: 4px;
+  --h3g-space-2: 8px;
+  --h3g-space-3: 12px;
+  --h3g-space-4: 16px;
+  --h3g-space-5: 24px;
+  --h3g-space-6: 32px;
+  --h3g-space-7: 48px;
+  --h3g-space-8: 64px;
+
+  --h3g-size-13: 13px;
+  --h3g-size-14: 14px;
+  --h3g-size-16: 16px;
+  --h3g-size-18: 18px;
+  --h3g-size-22: 22px;
+  --h3g-size-28: 28px;
+  --h3g-size-36: 36px;
+  --h3g-size-container: 1480px;
+  --h3g-size-sheet: 680px;
+  --h3g-size-topbar: 64px;
+  --h3g-size-tap: 44px;
+  --h3g-size-search: 440px;
+  --h3g-size-select: 172px;
+  --h3g-size-icon: 20px;
+  --h3g-size-icon-lg: 32px;
+  --h3g-size-border: 1px;
+  --h3g-size-focus: 2px;
+  --h3g-size-toast-max: 420px;
+  --h3g-size-badge: 26px;
+
+  --h3g-radius-sm: 8px;
+  --h3g-radius-md: 14px;
+  --h3g-radius-pill: 999px;
+
+  --h3g-shadow-card: 0 1px 2px rgba(24, 20, 12, 0.06), 0 10px 28px rgba(24, 20, 12, 0.07);
+  --h3g-shadow-sheet: 0 24px 64px rgba(0, 0, 0, 0.38);
+  --h3g-shadow-toast: 0 10px 30px rgba(0, 0, 0, 0.25);
+
+  --h3g-motion-fast: 120ms;
+  --h3g-motion-base: 180ms;
+  --h3g-motion-ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --h3g-color-bg: #101113;
+  --h3g-color-surface: #17191c;
+  --h3g-color-surface-raised: #1e2125;
+  --h3g-color-surface-sunken: #0b0c0e;
+  --h3g-color-ink: #f2efe8;
+  --h3g-color-ink-muted: #aaa59b;
+  --h3g-color-line: #2e3238;
+  --h3g-color-line-strong: #4b5058;
+  --h3g-color-accent: #fb923c;
+  --h3g-color-accent-hover: #ffab63;
+  --h3g-color-accent-ink: #1a1206;
+  --h3g-color-ok: #8ee3aa;
+  --h3g-color-ok-surface: #153223;
+  --h3g-color-warn: #f4c56f;
+  --h3g-color-warn-surface: #38280f;
+  --h3g-color-focus: #6fd8ef;
+  --h3g-color-scrim: rgba(0, 0, 0, 0.68);
+  --h3g-color-media-bg: #000000;
+  --h3g-color-on-media: #f6f2ea;
+}

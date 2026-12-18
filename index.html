@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>H3 Gallery</title>
+  <meta name="description" content="Thư viện sản phẩm MiniMax H3 chạy được trên 24GB VRAM ở máy local: xem clip, lọc, chép prompt gốc và mở nguồn.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/app.css">
+  <script>
+    (function () {
+      var theme = "light";
+      try {
+        var saved = localStorage.getItem("h3g:theme:v1");
+        if (saved === "dark" || saved === "light") {
+          theme = saved;
+        } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          theme = "dark";
+        }
+      } catch (e) {}
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" id="skip-link" href="#main"></a>
+
+  <svg class="svg-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 9.7l5.8-.8L12 3.6z"/></symbol>
+    <symbol id="i-star-fill" viewBox="0 0 24 24"><path d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 9.7l5.8-.8L12 3.6z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.4 8.4 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5v-2a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M11 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M4 12h4M12 12h8"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/><circle cx="10" cy="12" r="2"/></symbol>
+    <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <span class="wordmark" id="wordmark"></span>
+      <div class="search-box" role="search">
+        <svg class="icon search-icon" aria-hidden="true"><use href="#i-search"></use></svg>
+        <label class="visually-hidden" for="search" id="search-label"></label>
+        <input id="search" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search">
+        <button id="search-clear" class="icon-btn search-clear" type="button" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+      <div class="topbar-actions">
+        <button id="saved-toggle" class="btn btn-quiet saved-toggle" type="button" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg>
+          <span id="saved-toggle-label"></span>
+          <span class="saved-count" id="saved-count">0</span>
+        </button>
+        <button id="theme-toggle" class="icon-btn" type="button">
+          <svg class="icon" aria-hidden="true"><use id="theme-icon-use" href="#i-moon"></use></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="filters-bar" id="filters-bar">
+    <div class="filters-inner">
+      <div class="tabs-row">
+        <div class="tabs" role="group" id="tabs-group">
+          <button id="tab-local" class="tab" type="button" aria-pressed="true">
+            <span class="tab-label" id="tab-local-label"></span>
+            <span class="tab-count" id="tab-local-count"></span>
+          </button>
+          <button id="tab-extended" class="tab" type="button" aria-pressed="false">
+            <span class="tab-label" id="tab-extended-label"></span>
+            <span class="tab-count" id="tab-extended-count"></span>
+          </button>
+        </div>
+        <p class="tab-hint" id="tab-hint"></p>
+        <button id="filters-toggle" class="btn btn-quiet filters-toggle" type="button" aria-expanded="false" aria-controls="filters-panel">
+          <svg class="icon" aria-hidden="true"><use href="#i-filter"></use></svg>
+          <span id="filters-toggle-label"></span>
+        </button>
+      </div>
+      <div class="filters-panel" id="filters-panel" role="group">
+        <button id="chip-prompt" class="chip" type="button" aria-pressed="true"></button>
+        <button id="chip-pick" class="chip" type="button" aria-pressed="false"></button>
+        <button id="chip-hires" class="chip" type="button" aria-pressed="false"></button>
+        <label class="field"><span class="field-label" id="lbl-category"></span><select id="sel-category" class="select"></select></label>
+        <label class="field"><span class="field-label" id="lbl-mode"></span><select id="sel-mode" class="select"></select></label>
+        <label class="field"><span class="field-label" id="lbl-asset"></span><select id="sel-asset" class="select"></select></label>
+        <label class="field"><span class="field-label" id="lbl-library"></span><select id="sel-library" class="select"></select></label>
+        <label class="field"><span class="field-label" id="lbl-sort"></span><select id="sel-sort" class="select"></select></label>
+      </div>
+    </div>
+  </div>
+
+  <main class="main" id="main" tabindex="-1">
+    <div class="resultbar">
+      <p class="result-count" id="result-count" role="status" aria-live="polite"></p>
+      <div class="result-actions">
+        <button id="copy-shortlist" class="btn btn-primary" type="button" hidden></button>
+        <button id="clear-favorites" class="btn btn-quiet" type="button" hidden></button>
+        <button id="clear-filters" class="btn btn-quiet" type="button" hidden></button>
+      </div>
+    </div>
+    <noscript>
+      <div class="noscript-note">Trang cần JavaScript để lọc, mở chi tiết và chép prompt. Dữ liệu vẫn xem được trong tệp <a href="data/catalog.json">data/catalog.json</a>; hướng dẫn ở README.</div>
+    </noscript>
+    <div id="state-slot" class="state-slot" hidden></div>
+    <section id="grid" class="grid" hidden></section>
+    <div class="load-more-wrap" id="load-more-wrap" hidden>
+      <button id="load-more" class="btn btn-quiet" type="button" hidden></button>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner" id="footer-inner"></div>
+  </footer>
+
+  <dialog id="detail-dialog" class="detail-dialog" aria-labelledby="detail-title"></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data/catalog.js"></script>
+  <script src="js/strings.js"></script>
+  <script src="js/logic.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

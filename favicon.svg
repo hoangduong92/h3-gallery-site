@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="H3 Gallery">
+  <rect width="64" height="64" rx="14" fill="#b23a0e"/>
+  <rect x="12" y="14" width="40" height="36" rx="5" fill="none" stroke="#fff8f1" stroke-width="3"/>
+  <path d="M20 14v36M44 14v36M12 23h8M12 41h8M44 23h8M44 41h8" stroke="#fff8f1" stroke-width="3" stroke-linecap="round"/>
+  <path d="M27 27.5l10 4.5-10 4.5z" fill="#fff8f1"/>
+</svg>
